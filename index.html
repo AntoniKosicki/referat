@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jak napisać dobry scenariusz testowy?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-green: #10b981;
+            --accent-purple: #8b5cf6;
+            --glow: rgba(139, 92, 246, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.85;
+            font-size: 1.05rem;
+            padding-bottom: 5rem;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Outfit', sans-serif;
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.8rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 3px;
+            background: var(--accent-purple);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--accent-green);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        ul,
+        ol {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        strong {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        a {
+            color: var(--accent-purple);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--accent-green);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        .hero {
+            padding: 5rem 0 4rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--glow) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .logos {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .logos img {
+            height: 120px;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+            opacity: 0.9;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .logos img:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .meta {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .meta span {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 3.5rem 4rem;
+            margin-bottom: 3.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            border-color: rgba(139, 92, 246, 0.2);
+        }
+
+        .media-container {
+            margin: 2.5rem 0;
+            text-align: center;
+        }
+
+        .media-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .media-container figcaption {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            margin: 2.5rem 0 1rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .highlight-box {
+            background: rgba(16, 185, 129, 0.05);
+            border-left: 4px solid var(--accent-green);
+            padding: 1.5rem 2rem;
+            border-radius: 0 8px 8px 0;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .highlight-box::before {
+            content: '💡';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            background: var(--bg-color);
+            border-radius: 50%;
+            padding: 4px;
+        }
+
+        .highlight-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .gherkin-box {
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: 'Fira Code', monospace;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            color: #e2e8f0;
+        }
+
+        .gherkin-box .keyword {
+            color: var(--accent-purple);
+            font-weight: bold;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1rem 0;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--accent-purple);
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .grid-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s, background 0.3s, border-color 0.3s;
+            height: 100%;
+        }
+
+        .grid-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .grid-card h4 {
+            color: var(--accent-green);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            margin-top: 0;
+            text-align: left;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+
+        .step-list li {
+            position: relative;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 1.2rem 1.5rem 1.2rem 3.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-purple);
+        }
+
+        .step-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-green);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .bibliography {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .bibliography li {
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--accent-purple);
+            transition: background 0.3s;
+        }
+
+        .bibliography li:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.4rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 2rem 1.5rem;
+            }
+
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .logos img {
+                height: 90px;
+            }
+
+            .meta {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: center;
+            }
+
+            .highlight-box::before {
+                display: none;
+            }
+        }
+
+        .test-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(15, 23, 42, 0.4);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin: 2rem 0 1rem;
+            gap: 1rem;
+        }
+
+        .flow-step {
+            flex: 1;
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .flow-step:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.15);
+        }
+
+        .highlight-step {
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+
+        .highlight-step:hover {
+            border-color: var(--accent-green);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.15);
+        }
+
+        .step-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .flow-step h4 {
+            color: #fff;
+            margin-bottom: 0.2rem;
+            font-size: 1.1rem;
+            font-family: 'Outfit', sans-serif;
+            text-align: center;
+        }
+
+        .flow-step p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        .flow-arrow {
+            font-size: 1.8rem;
+            color: var(--accent-purple);
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .test-flow {
+                flex-direction: column;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#wstep">Wstęp</a></li>
+            <li><a href="#anatomia">Anatomia Scenariusza</a></li>
+            <li><a href="#zasady">Dobre Praktyki</a></li>
+            <li><a href="#automatyzacja">Automatyzacja</a></li>
+            <li><a href="#wnioski">Wnioski</a></li>
+            <li><a href="#bibliografia">Bibliografia</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero container">
+        <div class="logos">
+            <img src="logo.jpg" alt="Logo Szkoly">
+        </div>
+
+        <h1>Jak napisać dobry scenariusz testowy?</h1>
+        <h3>Sztuka zapewniania jakości w inżynierii oprogramowania</h3>
+
+        <div class="meta">
+            <span><strong>Autor:</strong> Antoni Kosicki</span>
+            <span><strong>Szkoła:</strong> Zespół Szkół Komunikacji w Poznaniu im. Hipolita Cegielskiego</span>
+            <span><strong>Data:</strong> Kwiecień 2026</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="card" id="wstep">
+            <h2>Wstęp</h2>
+            <p>W dzisiejszym, napędzanym innowacjami świecie IT, oprogramowanie steruje niemal każdym aspektem naszego
+                życia – od prostych aplikacji mobilnych, przez zaawansowane systemy bankowe, aż po oprogramowanie
+                medyczne podtrzymujące życie. Jednak z rosnącą złożonością systemów i gigantycznymi bazami kodu rośnie
+                również drastycznie ryzyko wystąpienia krytycznych błędów. Zdefiniowanie problemu z punktu widzenia
+                inżyniera jakości jest brutalnie proste: <strong>błędy na produkcji są niewyobrażalnie drogie</strong> –
+                zarówno finansowo, jak i pod kątem utraty zaufania klientów oraz cennego wizerunku firmy na rynku.</p>
+
+            <div class="highlight-box">
+                <p><strong>Kosztowny błąd z przeszłości:</strong> W 2012 roku firma finansowa <em>Knight Capital
+                        Group</em> wdrożyła na produkcję wadliwy algorytm handlowy. Z powodu braku odpowiednich
+                    scenariuszy testowych i testów regresji, stary, nieużywany od lat fragment kodu został aktywowany.
+                    Efekt? System wygenerował miliony błędnych transakcji w ciągu zaledwie 45 minut, powodując straty
+                    rzędu <strong>440 milionów dolarów</strong>. Firma wkrótce potem niemal zbankrutowała.</p>
+            </div>
+
+            <p><strong>Celem tego referatu</strong> jest przybliżenie kompleksowej metodologii tworzenia skutecznych,
+                niezawodnych i łatwych w utrzymaniu scenariuszy testowych. Moja <strong>teza</strong> brzmi: Dobry
+                scenariusz testowy to nie tylko nudne narzędzie weryfikacji i tzw. "odklikiwania" ścieżek przez testera,
+                ale przede wszystkim <strong>fundament jakości, żywa dokumentacja zachowania systemu i potężna
+                    oszczędność
+                    czasu</strong> w całym, złożonym cyklu życia oprogramowania (ang. <em>Software Development Life
+                    Cycle - SDLC</em>).</p>
+
+            <p>W poniższych sekcjach (<strong>plan wypowiedzi</strong>) omówimy w pierwszej kolejności precyzyjną
+                anatomię
+                idealnego scenariusza, rozkładając go na czynniki pierwsze. Następnie poznamy rygorystyczne, branżowe
+                dobre praktyki zgodnie ze standardami narzuconymi przez wytyczne ISTQB. W dalszej części przeanalizujemy
+                proces płynnej ewolucji i przejścia od manualnego klikania do w pełni zautomatyzowanych testów, a na
+                koniec
+                zastanowimy się, co nieuchronna przyszłość i błyskawiczny rozwój Sztucznej Inteligencji (AI) przyniesie
+                w obszarze profesjonalnego Quality Assurance.</p>
+        </section>
+
+        <section class="card" id="anatomia">
+            <h2>Anatomia Scenariusza Testowego</h2>
+            <p>Profesjonalny przypadek testowy (Test Case) musi być ustrukturyzowany, przewidywalny i powtarzalny.
+                Składa się on z trzech kluczowych filarów, które gwarantują, że każdy tester – bez względu na poziom
+                doświadczenia w danym projekcie – wykona go w sposób identyczny.</p>
+
+            <h3>1. Preconditions (Warunki Wstępne)</h3>
+            <p>To rygorystycznie określony stan początkowy, w jakim bezwzględnie musi znajdować się system, baza danych
+                i całe środowisko testowe przed rozpoczęciem właściwych kroków testu. Pominięcie tego elementu lub jego
+                niechlujne opisanie to najczęstszy powód, dla którego testy bywają niestabilne, czyli tzw. <em>flaky
+                    tests</em>.
+                Przykładowo, źle opisany warunek to: "Zaloguj się". Profesjonalny warunek brzmi: <em>"Użytkownik 'Jan
+                    Kowalski'
+                    jest zarejestrowany w bazie, posiada aktywne konto z wyczyszczoną historią transakcji, jest
+                    poprawnie
+                    zalogowany na środowisku stagingowym (UAT) i ma w koszyku produkt 'Klawiatura Mechaniczna X'"</em>.
+            </p>
+
+            <h3>2. Steps (Kroki do Wykonania)</h3>
+            <p>Niezwykle precyzyjna, sekwencyjna lista akcji podejmowanych bezpośrednio przez użytkownika lub
+                weryfikowany system.
+                Kroki muszą być absolutnie pozbawione jakichkolwiek dwuznaczności, by każdy inżynier w zespole – od
+                juniora po seniora –
+                mógł wykonać test dokładnie tak samo, otrzymując ten sam wynik.</p>
+            <ul class="step-list">
+                <li>Naciśnij niebieski przycisk "Przejdź do kasy" znajdujący się w prawym górnym rogu ekranu.</li>
+                <li>Z rozwijanej listy wyboru (dropdown) wybierz metodę płatności "Karta Kredytowa Visa".</li>
+                <li>Zaznacz obowiązkowy checkbox o treści "Akceptuję regulamin sklepu".</li>
+                <li>Kliknij przycisk "Potwierdź i zapłać".</li>
+            </ul>
+
+            <h3>3. Expected Results (Oczekiwane Rezultaty)</h3>
+            <p>Najważniejszy punkt weryfikacji w całym scenariuszu (często nazywany z ang. <em>Assertion</em>). To tutaj
+                z całą pewnością sprawdzamy, czy aplikacja zachowała się w stu procentach poprawnie po wykonaniu
+                wcześniejszych kroków.
+                Dobry rezultat musi mówić dokładnie, jaki jest mierzalny dowód sukcesu w logice biznesowej. Zamiast
+                lakonicznego
+                "Transakcja się powiodła", profesjonalny tester oprogramowania pisze: <em>"Pojawia się zielony toast z
+                    komunikatem
+                    'Sukces transakcji', widok koszyka zostaje automatycznie opróżniony, a stan konta użytkownika w
+                    bazie danych
+                    maleje dokładnie o kwotę zamówienia powiększoną o ryczałtowe koszty wysyłki"</em>.</p>
+
+            <div class="test-flow">
+                <div class="flow-step">
+                    <div class="step-icon">📋</div>
+                    <h4>Preconditions</h4>
+                    <p>Warunki początkowe</p>
+                </div>
+                <div class="flow-arrow">➔</div>
+                <div class="flow-step">
+                    <div class="step-icon">⚙️</div>
+                    <h4>Steps</h4>
+                    <p>Kroki testowe</p>
+                </div>
+                <div class="flow-arrow">➔</div>
+                <div class="flow-step highlight-step">
+                    <div class="step-icon">✅</div>
+                    <h4>Expected Results</h4>
+                    <p>Oczekiwany rezultat</p>
+                </div>
+            </div>
+            <figcaption
+                style="text-align: center; color: var(--text-muted); font-style: italic; font-size: 0.95rem; margin-bottom: 2rem;">
+                Rys 1. Logiczny przepływ informacji w poprawnie skonstruowanym przypadku testowym (CSS Diagram).
+            </figcaption>
+        </section>
+
+        <section class="card" id="zasady">
+            <h2>Złote Zasady i Dobre Praktyki</h2>
+            <p>Pisanie testów to sztuka ścisłej komunikacji. Zgodnie z najlepszymi praktykami inżynierskimi oraz
+                wytycznymi opisanymi m.in. w <strong>sylabusie ISTQB</strong>, każdy profesjonalny QA powinien trzymać
+                się następujących zasad:</p>
+
+            <div class="grid-cards">
+                <div class="grid-card">
+                    <h4>Atomowość</h4>
+                    <p>Jeden test = weryfikacja jednej logicznej ścieżki (happy path lub edge case). Jeśli scenariusz na
+                        raz weryfikuje logowanie, zakupy i zwroty, to awaria niezwykle utrudnia znalezienie błędu.</p>
+                </div>
+                <div class="grid-card">
+                    <h4>Jasny język</h4>
+                    <p>Używaj formy rozkazującej. Unikaj sformułowań typu "sprawdź, czy działa dobrze". Użyj konkretów:
+                        "Sprawdź, czy serwer zwraca kod HTTP 200 OK".</p>
+                </div>
+                <div class="grid-card">
+                    <h4>Niezależność testów</h4>
+                    <p>Scenariusz B nie może zakładać, że przed nim poprawnie przeszedł test A. Każdy test musi sam
+                        ustawić swoje warunki wstępne i po sobie posprzątać.</p>
+                </div>
+                <div class="grid-card">
+                    <h4>Identyfikowalność</h4>
+                    <p>Zgodnie z ISTQB, każdy scenariusz powinien linkować do konkretnego wymagania biznesowego (np.
+                        zadania w Jira), by pokazać swą wartość.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="automatyzacja">
+            <h2>Od Testów Manualnych do Automatyzacji</h2>
+            <p>Wielu uważa, że pisanie scenariuszy to relikt testowania manualnego. Nic bardziej mylnego! Idealny,
+                powtarzalny scenariusz manualny to gotowy draft dla inżyniera automatyzacji. Obecnie rynkowym standardem
+                projektowania testów (zwłaszcza w Agile) jest podejście <strong>BDD (Behavior-Driven
+                    Development)</strong>.</p>
+
+            <p>Wykorzystuje się do tego czytelną dla biznesu składnię Gherkin. Zamiast opisywać żmudne kliknięcia,
+                deklarujemy intencje i zachowania systemu za pomocą bloków strukturalnych:</p>
+
+            <div class="gherkin-box">
+                <span class="keyword">Feature:</span> Naliczanie zniżek lojalnościowych<br><br>
+                <span class="keyword">Scenario:</span> Klient VIP otrzymuje 15% zniżki na duże zakupy<br>
+                &nbsp;&nbsp;<span class="keyword">Given</span> jestem zalogowanym klientem o statusie VIP<br>
+                &nbsp;&nbsp;<span class="keyword">When</span> dodaję do koszyka produkty o łącznej wartości powyżej 1000
+                PLN<br>
+                &nbsp;&nbsp;<span class="keyword">Then</span> system automatycznie obniża kwotę do zapłaty o 15%
+            </div>
+
+            <p>Dzięki tak zaprojektowanym scenariuszom, frameworki do automatyzacji (jak Cypress, Playwright czy
+                Selenium) mapują te kroki bezpośrednio na kod wykonywalny, co kolosalnie przyspiesza proces CI/CD i
+                ułatwia późniejsze utrzymanie testów.</p>
+
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/u6QfIXgjwGQ"
+                    title="Software Testing Explained in 100 Seconds"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+            </div>
+            <p style="text-align: center; color: var(--text-muted); font-size: 0.95rem; font-style: italic;">Wideo 1.
+                Krótkie video przedstawiające to, co najważniejsze w testowaniu oprogramowania w pigułce.
+            </p>
+        </section>
+
+        <section class="card" id="wnioski">
+            <h2>Zakończenie i Wnioski</h2>
+            <p>Podsumowując powyższe rozważania: czas poświęcony na tworzenie rygorystycznych, merytorycznie poprawnych
+                scenariuszy testowych to inwestycja o najwyższej stopie zwrotu. Atomowe, niezależne i precyzyjne kroki
+                weryfikacyjne chronią zespoły deweloperskie przed chaosem technologicznym, a organizacje przed
+                wielomilionowymi stratami produkcyjnymi. Dobrze napisany scenariusz to nie obowiązek – to filar kultury
+                inżynierskiej.</p>
+
+            <h3>Wniosek Końcowy</h3>
+            <p>Niezależnie od tego, czy scenariusze są projektowane ręcznie przez inżyniera QA, czy generowane z pomocą
+                nowoczesnych modeli sztucznej inteligencji, ich fundamentalna rola pozostaje niezmienna.
+                Dobry scenariusz testowy to swoisty <strong>kontrakt między biznesem a technologią</strong>.</p>
+
+            <div class="highlight-box" style="background: rgba(16, 185, 129, 0.05); border-color: var(--accent-green);">
+                <p>Tylko poprzez utrzymanie najwyższych standardów inżynierskich, dbałości o atomowość i precyzję w ich
+                    tworzeniu, jesteśmy w stanie zagwarantować bezkompromisową jakość dostarczanego oprogramowania na
+                    tak
+                    wymagającym i dynamicznie zmieniającym się rynku IT.</p>
+            </div>
+        </section>
+
+        <section class="card" id="bibliografia">
+            <h2>Bibliografia</h2>
+            <ul class="bibliography">
+                <li>
+                    <strong>Syllabus ISTQB® Poziom Podstawowy (CTFL)</strong>. International Software Testing
+                    Qualifications Board (Wersja 4.0, 2023). Standard branżowy definiujący fundamentalny proces testowy
+                    i słownik pojęć.
+                </li>
+                <li>
+                    <strong>Martin, Robert C.</strong> (2008). <em>"Czysty kod. Podręcznik dobrego programisty"</em>.
+                    Helion. Rozdziały poświęcone czytelności, niezależności (F.I.R.S.T.) i atomowości testów.
+                </li>
+                <li>
+                    <strong>Crispin, Lisa & Gregory, Janet</strong> (2009). <em>"Agile Testing: A Practical Guide for
+                        Testers and Agile Teams"</em>. Addison-Wesley. Kompleksowe spojrzenie na rolę scenariuszy
+                    testowych w szybkich, zwinnych cyklach wytwórczych.
+                </li>
+                <li>
+                    <strong>Testerzy.pl</strong> (2024). <a
+                        href="https://testerzy.pl/baza-wiedzy/artykuly/100-pokrycia-testami-nie-jest-latwe"
+                        target="_blank"><em>100% pokrycia testami nie jest łatwe</em></a>. Baza wiedzy online (dostęp:
+                    kwiecień 2026).
+                </li>
+                <li>
+                    <strong>Testerzy.pl Plus</strong> (2023). <a
+                        href="https://plus.testerzy.pl/artykul/automatyzacja-kiedy-to-ma-sens"
+                        target="_blank"><em>Automatyzacja - kiedy to ma sens?</em></a> Baza wiedzy online (dostęp:
+                    kwiecień 2026).
+                </li>
+                <li>
+                    <strong>Testerzy.pl</strong> (2024). <a
+                        href="https://testerzy.pl/baza-wiedzy/artykuly/testowanie-z-ai-w-praktyce-modele-narzedzia-i-podejscia"
+                        target="_blank"><em>Testowanie z AI w praktyce: modele, narzędzia i podejścia</em></a>. Baza
+                    wiedzy online (dostęp: kwiecień 2026).
+                </li>
+                <li>
+                    <strong>Testerzy.pl Plus</strong> (2025). <a
+                        href="https://plus.testerzy.pl/artykul/praktyczne-przyklady-wykorzystania-chatgpt-w-testowaniu-czesc-1"
+                        target="_blank"><em>Praktyczne przykłady wykorzystania ChatGPT w testowaniu</em></a>. Baza
+                    wiedzy online (dostęp: kwiecień 2026).
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+</body>
+
+</html>
